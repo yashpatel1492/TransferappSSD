@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CMSI 662 HW5 — Affidavit of Completion</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      color: #111;
+      background: #fff;
+      padding: 1in;
+      max-width: 8.5in;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px solid #800000;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    header .institution {
+      font-size: 13pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #800000;
+    }
+
+    header h1 {
+      font-size: 17pt;
+      margin: 6px 0 2px;
+    }
+
+    header .subtitle {
+      font-size: 11pt;
+      color: #444;
+    }
+
+    h2 {
+      font-size: 13pt;
+      margin: 24px 0 8px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 4px;
+      color: #800000;
+    }
+
+    p { margin-bottom: 10px; }
+
+    .student-block {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+
+    .student-block table { width: 100%; border-collapse: collapse; }
+    .student-block td { padding: 4px 8px; vertical-align: top; }
+    .student-block td:first-child { font-weight: bold; width: 140px; color: #444; }
+
+    ul {
+      margin: 8px 0 12px 22px;
+    }
+
+    ul li { margin-bottom: 4px; }
+
+    .checklist { list-style: none; margin-left: 0; }
+    .checklist li { padding: 3px 0; }
+    .checklist li::before { content: "☑ "; color: #2a7a2a; font-weight: bold; }
+
+    .statement-box {
+      border: 2px solid #800000;
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      background: #fffdf8;
+      font-style: italic;
+    }
+
+    .signature-section {
+      margin-top: 40px;
+    }
+
+    .sig-row {
+      display: flex;
+      gap: 60px;
+      margin-top: 32px;
+    }
+
+    .sig-block { flex: 1; }
+
+    .sig-line {
+      border-bottom: 1px solid #333;
+      margin-bottom: 4px;
+      height: 36px;
+    }
+
+    .sig-label {
+      font-size: 10pt;
+      color: #555;
+    }
+
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+      font-size: 9.5pt;
+      color: #888;
+      text-align: center;
+    }
+
+    @media print {
+      body { padding: 0.75in; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRINT BUTTON (hidden when printing) -->
+  <div class="no-print" style="text-align:right; margin-bottom:20px;">
+    <button onclick="window.print()"
+      style="padding:8px 20px; background:#800000; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:11pt;">
+      Save / Print as PDF
+    </button>
+  </div>
+
+  <header>
+    <div class="institution">Loyola Marymount University &nbsp;·&nbsp; Seaver College of Science and Engineering</div>
+    <h1>Affidavit of Completion</h1>
+    <div class="subtitle">CMSI 662: Secure Software Development &nbsp;|&nbsp; Homework #5 &nbsp;|&nbsp; Due: 2026-05-05</div>
+  </header>
+
+  <!-- Student Information -->
+  <h2>Student Information</h2>
+  <div class="student-block">
+    <table>
+      <tr>
+        <td>Name:</td>
+        <td>Yash Patel</td>
+      </tr>
+      <tr>
+        <td>Email:</td>
+        <td>yashpatel1492002@gmail.com</td>
+      </tr>
+      <tr>
+        <td>Course:</td>
+        <td>CMSI 662 — Secure Software Development</td>
+      </tr>
+      <tr>
+        <td>Assignment:</td>
+        <td>Homework #5 — A Secure Webapp Project</td>
+      </tr>
+      <tr>
+        <td>Submission Date:</td>
+        <td>2026-05-05</td>
+      </tr>
+      <tr>
+        <td>GitHub Repo:</td>
+        <td>https://github.com/&lt;your-username&gt;/TransferappSSD</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Sworn Statement -->
+  <h2>Sworn Statement</h2>
+  <div class="statement-box">
+    I, Yash Patel, hereby affirm that I have personally completed all required readings,
+    watchings, and browsing assigned for CMSI 662 Homework #5, as listed below.
+    I further affirm that the linked GitHub repository represents my own original work,
+    completed in accordance with the assignment requirements and the LMU Academic Integrity Policy.
+  </div>
+
+  <!-- Completed Readings -->
+  <h2>Required Readings — Completed</h2>
+  <ul class="checklist">
+    <li>Course notes on <em>Auth</em> and <em>Web Security</em> (cs.lmu.edu/~ray/classes/ssd)</li>
+    <li>Web Security Checklist (course-provided link)</li>
+    <li>OWASP Top Ten Web Application Security Risks</li>
+    <li>OWASP page on CSRF</li>
+    <li>CWE page on CSRF</li>
+    <li>OWASP page on XSS</li>
+    <li>CWE page on XSS</li>
+    <li>CTF Primer — Sections 5, 7, and 8</li>
+  </ul>
+
+  <!-- Browsing -->
+  <h2>Required Browsing — Completed</h2>
+  <ul class="checklist">
+    <li>Hacksplaining Lessons (hacksplaining.com/lessons)</li>
+  </ul>
+
+  <!-- Watchings -->
+  <h2>Required Watchings — Completed</h2>
+  <ul class="checklist">
+    <li>Michael Hicks's Software Security Course — All videos in Topic 3</li>
+    <li>Michael Hicks's Software Security Course — All videos in Topic 6</li>
+  </ul>
+
+  <!-- Familiarization -->
+  <h2>Familiarization — Completed</h2>
+  <ul class="checklist">
+    <li>Flask tutorial (flask.palletsprojects.com/en/stable/tutorial) — reviewed for reference</li>
+  </ul>
+
+  <!-- Project Summary -->
+  <h2>Project Summary</h2>
+  <p>
+    The submitted GitHub repository implements a complete secure web application called
+    <strong>Gem Vault</strong>, built with Node.js (Express) and SQLite. Instead of a
+    standard banking balance, users hold and transfer collectible gems (Ruby, Sapphire,
+    Emerald, Topaz, Amethyst, Diamond).
+  </p>
+  <p>The following security features are implemented and documented with in-code comments:</p>
+  <ul>
+    <li><strong>XSS Prevention</strong> — EJS auto-escaping on all output; Helmet Content Security Policy (script-src 'self')</li>
+    <li><strong>CSRF Protection</strong> — Synchronizer token pattern on all state-changing forms; SameSite=Strict cookie</li>
+    <li><strong>SQL Injection Prevention</strong> — All queries use parameterized prepared statements; gem type whitelist</li>
+    <li><strong>Password Storage</strong> — PBKDF2-SHA256, 310,000 iterations, per-user random salt (crypto.randomBytes)</li>
+    <li><strong>Authentication</strong> — JWT in HttpOnly, SameSite=Strict, Secure cookie; validated on every protected route</li>
+    <li><strong>User Enumeration Defense</strong> — Identical error messages and timing for unknown user vs. wrong password (crypto.timingSafeEqual + dummy hash)</li>
+    <li><strong>Input Validation</strong> — Fail-fast server-side validation on all inputs at system boundary</li>
+    <li><strong>Rate Limiting</strong> — Login and register routes limited to 15 requests per 15 minutes per IP</li>
+    <li><strong>Transfer Functionality</strong> — Fully implemented; atomic SQLite transaction ensures no partial state</li>
+  </ul>
+
+  <!-- Signature -->
+  <div class="signature-section">
+    <h2>Signature</h2>
+    <p>By signing below, I affirm the accuracy of all statements made in this affidavit.</p>
+
+    <div class="sig-row">
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-label">Student Signature</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-label">Printed Name &nbsp;—&nbsp; Yash Patel</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line"></div>
+        <div class="sig-label">Date</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    CMSI 662 · Secure Software Development · LMU Seaver College · Homework #5 · 2026-05-05
+  </footer>
+
+</body>
+</html>
