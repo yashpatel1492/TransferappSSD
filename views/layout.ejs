@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    CONTENT SECURITY POLICY (XSS DEFENSE):
+    The CSP header (set by Helmet in server.js) restricts which scripts can run.
+    We use a nonce for the inline client script so we don't need 'unsafe-inline'.
+    This means even if an attacker injects a <script> tag via XSS, the browser
+    will block it because it lacks the nonce.
+    Additionally, style-src is restricted to 'self' so injected <style> blocks
+    are also blocked.
+  -->
+  <title>Gem Vault 💎</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="/dashboard" class="logo">💎 Gem Vault</a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <nav>
+          <span class="nav-user">👤 <%= user.username %></span>
+          <a href="/dashboard" class="nav-link">My Vault</a>
+          <a href="/transfer" class="nav-link">Transfer</a>
+          <!--
+            Logout uses a POST form with a CSRF token.
+            A GET /logout would be vulnerable to CSRF via an <img src="/logout"> tag.
+            POST + CSRF token prevents any cross-site page from logging the user out.
+          -->
+          <form action="/logout" method="POST" style="display:inline">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="nav-link nav-logout">Logout</button>
+          </form>
+        </nav>
+      <% } %>
+    </div>
+  </header>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <footer>
+    <p>CMSI 662 &mdash; Secure Software Development &mdash; Gem Vault</p>
+  </footer>
+</body>
+</html>

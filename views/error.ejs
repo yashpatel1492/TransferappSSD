@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error — Gem Vault</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-gem-icon">⚠️</div>
+    <h1>Something went wrong</h1>
+    <!--
+      XSS DEFENSE: message is auto-escaped via EJS output tags.
+      This view is used for CSRF validation failures (403) and other
+      error conditions.  We never reflect raw request data here.
+    -->
+    <p class="error-detail"><%= message %></p>
+    <a href="/" class="btn btn-primary" style="display:inline-block;margin-top:1rem">Go Home</a>
+  </div>
+</body>
+</html>

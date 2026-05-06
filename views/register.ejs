@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Gem Vault</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-gem-icon">💎</div>
+    <h1>Gem Vault</h1>
+    <h2>Create Account</h2>
+
+    <!--
+      XSS DEFENSE: <%= %> auto-escapes error messages.
+      CSRF DEFENSE: hidden _csrf field validated by verifyCsrf middleware.
+      VALIDATION: HTML5 pattern/minlength/maxlength provide client-side hints,
+                  but server-side validation is the authoritative check
+                  (client-side constraints are easily bypassed).
+    -->
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/register" method="POST" class="auth-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        autocomplete="username"
+        maxlength="30"
+        minlength="3"
+        pattern="[a-zA-Z0-9_]{3,30}"
+        title="3–30 characters: letters, numbers, underscores only"
+      >
+      <small class="field-hint">3–30 characters: letters, numbers, underscores</small>
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        autocomplete="new-password"
+        minlength="8"
+        maxlength="128"
+      >
+      <small class="field-hint">At least 8 characters</small>
+
+      <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</body>
+</html>

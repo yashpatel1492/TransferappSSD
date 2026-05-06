@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Vault — Gem Vault</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="/dashboard" class="logo">💎 Gem Vault</a>
+      <nav>
+        <!--
+          XSS DEFENSE: user.username is rendered with <%= %> (auto-escaped).
+          If a username were "<b>hacker</b>", EJS outputs "&lt;b&gt;hacker&lt;/b&gt;"
+          which displays as text — the browser never parses it as HTML.
+        -->
+        <span class="nav-user">👤 <%= user.username %></span>
+        <a href="/dashboard" class="nav-link">My Vault</a>
+        <a href="/transfer" class="nav-link">Transfer</a>
+        <!--
+          CSRF DEFENSE on logout: POST + _csrf token prevents a forged
+          cross-site request from logging the user out (CSRF logout attack).
+        -->
+        <form action="/logout" method="POST" style="display:inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="nav-link nav-logout">Logout</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="vault-hero">
+      <h1>Welcome back, <strong><%= user.username %></strong></h1>
+      <p class="vault-tagline">Your gem collection awaits.</p>
+    </section>
+
+    <!-- Gem balance cards — rendered server-side, all values auto-escaped -->
+    <section class="gems-grid" id="gems-grid">
+      <% for (const gem of gems) { %>
+        <div class="gem-card gem-<%= gem.gem_type %>" data-gem="<%= gem.gem_type %>" data-qty="<%= gem.quantity %>">
+          <div class="gem-icon"><%= GEM_EMOJI[gem.gem_type] %></div>
+          <div class="gem-name"><%= gem.gem_type.charAt(0).toUpperCase() + gem.gem_type.slice(1) %></div>
+          <!--
+            XSS: quantity comes from the DB (a trusted integer), but we still
+            use <%= %> because all output should go through auto-escaping.
+          -->
+          <div class="gem-qty" id="qty-<%= gem.gem_type %>"><%= gem.quantity %></div>
+          <a href="/transfer?gem=<%= gem.gem_type %>" class="gem-transfer-btn">Send</a>
+        </div>
+      <% } %>
+    </section>
+
+    <!-- Transfer history -->
+    <section class="history-section">
+      <h2>Recent Transfers</h2>
+      <% if (history.length === 0) { %>
+        <p class="history-empty">No transfers yet. Send some gems!</p>
+      <% } else { %>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Gem</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% for (const tx of history) { %>
+              <tr class="<%= tx.from_username === user.username ? 'tx-sent' : 'tx-received' %>">
+                <!--
+                  XSS: all values auto-escaped via EJS output tags.
+                  from_username and to_username come from the DB but users chose
+                  their own usernames — escaping ensures stored XSS is impossible.
+                -->
+                <td><%= new Date(tx.created_at).toLocaleString() %></td>
+                <td><%= tx.from_username %></td>
+                <td><%= tx.to_username %></td>
+                <td><%= GEM_EMOJI[tx.gem_type] %> <%= tx.gem_type %></td>
+                <td class="tx-qty"><%= tx.quantity %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </main>
+
+  <footer>
+    <p>CMSI 662 &mdash; Secure Software Development &mdash; Gem Vault</p>
+  </footer>
+
+  <!--
+    CLIENT-SIDE ANIMATION:
+    This script animates gem cards on load (staggered entrance) and adds a
+    sparkle animation when quantity numbers are first rendered.
+    It does NOT make any API calls or handle user input — it is purely cosmetic.
+    No eval(), no innerHTML with user data — all DOM manipulation is safe.
+  -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.gem-card')
+
+      // Staggered entrance animation
+      cards.forEach((card, i) => {
+        card.style.animationDelay = `${i * 80}ms`
+        card.classList.add('gem-enter')
+      })
+
+      // Pulse the quantity numbers once on load
+      document.querySelectorAll('.gem-qty').forEach(el => {
+        el.classList.add('qty-pulse')
+        setTimeout(() => el.classList.remove('qty-pulse'), 800)
+      })
+    })
+  </script>
+</body>
+</html>

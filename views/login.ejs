@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Gem Vault</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-gem-icon">💎</div>
+    <h1>Gem Vault</h1>
+    <h2>Sign In</h2>
+
+    <!--
+      XSS DEFENSE:
+        The error message is output with <%= %> (EJS auto-escape), NOT <%- %>.
+        Even if the error string contained HTML tags, EJS converts them to
+        HTML entities before rendering — so they display as text, not markup.
+
+      CSRF DEFENSE:
+        The hidden _csrf field carries the synchronizer token generated in
+        middleware/csrf.js (attachCsrf).  The POST handler verifies it against
+        the csrfSecret cookie before processing credentials.
+    -->
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="POST" class="auth-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        autocomplete="username"
+        maxlength="30"
+        pattern="[a-zA-Z0-9_]{3,30}"
+        title="3–30 characters: letters, numbers, underscores"
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        autocomplete="current-password"
+        minlength="8"
+        maxlength="128"
+      >
+
+      <button type="submit" class="btn btn-primary">Sign In</button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="/register">Register</a></p>
+  </div>
+</body>
+</html>

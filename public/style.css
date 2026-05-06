@@ -1,0 +1,354 @@
+/* ── Gem Vault — Global Styles ─────────────────────────────────────────── */
+
+:root {
+  --bg:        #0d0f1a;
+  --surface:   #161926;
+  --surface2:  #1e2235;
+  --border:    #2a2f45;
+  --text:      #e2e8f0;
+  --muted:     #8892a4;
+  --accent:    #7c6fff;
+  --accent2:   #a78bfa;
+  --success:   #34d399;
+  --danger:    #f87171;
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.45);
+
+  /* Gem colors */
+  --ruby:     #ef4444;
+  --sapphire: #3b82f6;
+  --emerald:  #10b981;
+  --topaz:    #f59e0b;
+  --amethyst: #8b5cf6;
+  --diamond:  #e2e8f0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; width: 100%; }
+
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent2);
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+
+nav { display: flex; align-items: center; gap: 0.5rem; }
+
+.nav-user {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+.nav-link:hover { background: var(--surface2); text-decoration: none; }
+.nav-logout { color: var(--danger); }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn:hover  { opacity: 0.9; transform: translateY(-1px); text-decoration: none; }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.btn-transfer {
+  font-size: 1.05rem;
+  padding: 0.8rem 2rem;
+  letter-spacing: 0.3px;
+}
+
+/* ── Alerts ──────────────────────────────────────────────────────────────── */
+
+.alert {
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+}
+.alert-error   { background: rgba(248,113,113,0.15); border: 1px solid var(--danger);  color: var(--danger); }
+.alert-success { background: rgba(52,211,153,0.12);  border: 1px solid var(--success); color: var(--success); }
+
+/* ── Auth pages ──────────────────────────────────────────────────────────── */
+
+.auth-page { justify-content: center; align-items: center; display: flex; }
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.4s ease both;
+}
+
+.auth-gem-icon { font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem; }
+.auth-card h1  { text-align: center; font-size: 1.6rem; color: var(--accent2); margin-bottom: 0.2rem; }
+.auth-card h2  { text-align: center; color: var(--muted); font-size: 1rem; font-weight: 400; margin-bottom: 1.5rem; }
+
+.auth-form { display: flex; flex-direction: column; gap: 0.5rem; }
+
+label { font-size: 0.88rem; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.97rem;
+  padding: 0.6rem 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+input:focus, select:focus { border-color: var(--accent); }
+
+.field-hint { font-size: 0.8rem; color: var(--muted); }
+
+.auth-switch { text-align: center; margin-top: 1.2rem; font-size: 0.9rem; color: var(--muted); }
+
+/* ── Vault hero ──────────────────────────────────────────────────────────── */
+
+.vault-hero { margin-bottom: 2rem; }
+.vault-hero h1 { font-size: 1.9rem; font-weight: 700; }
+.vault-hero strong { color: var(--accent2); }
+.vault-tagline { color: var(--muted); }
+
+/* ── Gem grid ────────────────────────────────────────────────────────────── */
+
+.gems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.gem-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.gem-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.gem-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.6); }
+
+/* Per-gem accent colors */
+.gem-ruby::before      { background: var(--ruby); }
+.gem-ruby .gem-icon    { filter: drop-shadow(0 0 8px var(--ruby)); }
+.gem-sapphire::before  { background: var(--sapphire); }
+.gem-sapphire .gem-icon{ filter: drop-shadow(0 0 8px var(--sapphire)); }
+.gem-emerald::before   { background: var(--emerald); }
+.gem-emerald .gem-icon { filter: drop-shadow(0 0 8px var(--emerald)); }
+.gem-topaz::before     { background: var(--topaz); }
+.gem-topaz .gem-icon   { filter: drop-shadow(0 0 8px var(--topaz)); }
+.gem-amethyst::before  { background: var(--amethyst); }
+.gem-amethyst .gem-icon{ filter: drop-shadow(0 0 8px var(--amethyst)); }
+.gem-diamond::before   { background: var(--diamond); }
+.gem-diamond .gem-icon { filter: drop-shadow(0 0 8px #a5f3fc); }
+
+.gem-icon { font-size: 2.4rem; }
+.gem-name { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.gem-qty  { font-size: 2rem; font-weight: 700; color: var(--text); }
+
+.gem-transfer-btn {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  background: var(--surface2);
+  color: var(--accent2);
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  transition: background 0.15s;
+  text-decoration: none;
+}
+.gem-transfer-btn:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+/* ── Gem card entrance animation ─────────────────────────────────────────── */
+
+@keyframes gemEnter {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.gem-enter { animation: gemEnter 0.4s ease both; }
+
+/* ── Quantity pulse ──────────────────────────────────────────────────────── */
+
+@keyframes qtyPulse {
+  0%   { transform: scale(1);    color: var(--text); }
+  40%  { transform: scale(1.25); color: var(--accent2); }
+  100% { transform: scale(1);    color: var(--text); }
+}
+
+.qty-pulse { animation: qtyPulse 0.7s ease; }
+
+/* ── Transfer history table ──────────────────────────────────────────────── */
+
+.history-section h2 { margin-bottom: 1rem; font-size: 1.2rem; color: var(--muted); }
+
+.history-empty { color: var(--muted); font-style: italic; }
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.history-table th {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tx-sent     td:first-child { border-left: 3px solid var(--danger); }
+.tx-received td:first-child { border-left: 3px solid var(--success); }
+.tx-qty { font-weight: 600; }
+
+/* ── Transfer form ───────────────────────────────────────────────────────── */
+
+.transfer-section { max-width: 520px; }
+.transfer-section h1 { font-size: 1.9rem; margin-bottom: 0.3rem; }
+.transfer-tagline { color: var(--muted); margin-bottom: 1.5rem; }
+
+.transfer-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.35s ease both;
+}
+
+/* ── Particles (transfer success animation) ──────────────────────────────── */
+
+.transfer-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+
+@keyframes particleFall {
+  0%   { transform: translateY(-10vh) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  top: 0;
+  font-size: 1.4rem;
+  animation: particleFall linear forwards;
+}
+
+/* ── Fade-up entrance ────────────────────────────────────────────────────── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ── Error page ──────────────────────────────────────────────────────────── */
+
+.error-detail { color: var(--muted); margin-top: 0.5rem; text-align: center; }
